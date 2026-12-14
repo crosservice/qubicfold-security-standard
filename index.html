@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Standard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f7f5; --surface:#ffffff; --surface-2:#f1f1ee; --text:#17181a; --muted:#5d6168; --border:#e2e2dd;
+  --accent:#4338ca; --accent-soft:#eceefe; --must:#b42318; --must-soft:#fdecea; --should:#8a5a00; --should-soft:#fdf3dc;
+  --may:#3f5bd8; --may-soft:#eaeefc; --star:#7a3db8; --star-soft:#f2eafb; --ok:#1f7a3f;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg:#0e0f11; --surface:#16181b; --surface-2:#1d2024; --text:#ecebe7; --muted:#a2a6ad; --border:#2a2e33;
+  --accent:#a5b4fc; --accent-soft:#1e2147; --must:#f97066; --must-soft:#3a1714; --should:#f5b94a; --should-soft:#35280c;
+  --may:#8ea2ff; --may-soft:#1b2246; --star:#c49bf2; --star-soft:#2a1d3b; --ok:#4ade80; --shadow:none; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0e0f11; --surface:#16181b; --surface-2:#1d2024; --text:#ecebe7; --muted:#a2a6ad; --border:#2a2e33;
+  --accent:#a5b4fc; --accent-soft:#1e2147; --must:#f97066; --must-soft:#3a1714; --should:#f5b94a; --should-soft:#35280c;
+  --may:#8ea2ff; --may-soft:#1b2246; --star:#c49bf2; --star-soft:#2a1d3b; --ok:#4ade80; --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.86em}
+code{background:var(--surface-2);border:1px solid var(--border);border-radius:5px;padding:.05em .35em}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--border);background:var(--surface)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.brand .dot{width:10px;height:10px;border-radius:3px;background:var(--accent)}
+nav.toc{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+nav.toc a{color:var(--muted)} nav.toc a:hover{color:var(--text)}
+.toggle{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+.hero{padding:44px 0 24px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.12;margin:.3em 0 .35em;letter-spacing:-.02em}
+.lede{font-size:17px;color:var(--muted);max-width:760px;margin:0}
+.meta{margin-top:14px;font-size:13px;color:var(--muted)}
+section{padding:30px 0;border-top:1px solid var(--border)}
+h2{font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+h2 + p.sub{margin:0 0 18px;color:var(--muted)}
+h3{font-size:15px;margin:0 0 6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:26px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat .n{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.stat .l{font-size:12.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.card .head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+.card .pref{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:6px}
+.card p{margin:.2em 0 .6em;color:var(--muted);font-size:14px}
+.card ul{margin:0;padding-left:18px;font-size:13.5px}
+.card li{margin:.18em 0}
+.bar{display:flex;height:6px;border-radius:4px;overflow:hidden;margin:8px 0 10px;background:var(--surface-2)}
+.bar span{display:block}
+.bar .m{background:var(--must)} .bar .s{background:var(--should)} .bar .y{background:var(--may)}
+.counts{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;vertical-align:1px}
+.pill.must{color:var(--must);background:var(--must-soft)} .pill.should{color:var(--should);background:var(--should-soft)}
+.pill.may{color:var(--may);background:var(--may-soft)} .pill.star{color:var(--star);background:var(--star-soft)}
+.pill.high{color:var(--must);background:var(--must-soft)} .pill.med{color:var(--should);background:var(--should-soft)} .pill.low{color:var(--may);background:var(--may-soft)}
+.pill.fixed{color:var(--ok);background:var(--accent-soft)} .pill.partial{color:var(--should);background:var(--should-soft)} .pill.open{color:var(--may);background:var(--may-soft)}
+.cardlink{font-size:13px;margin-top:10px;display:inline-block}
+ol.nn{counter-reset:nn;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}
+ol.nn li{counter-increment:nn;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 14px 11px 48px;position:relative;font-size:14px}
+ol.nn li::before{content:counter(nn);position:absolute;left:14px;top:11px;width:24px;height:24px;border-radius:7px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12.5px;display:grid;place-items:center}
+ol.nn li b{display:block;font-weight:600;margin-bottom:1px}
+ol.nn li span{color:var(--muted);font-size:13px}
+.ids{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--accent)}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--surface-2);font-weight:600}
+tr:last-child td{border-bottom:none}
+td.id{white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--accent)}
+.phases{display:grid;gap:8px}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 14px}
+.phase .num{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center}
+:root[data-theme="dark"] .phase .num{color:#06201d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .phase .num{color:#06201d}}
+.phase b{display:block}
+.phase span{color:var(--muted);font-size:13.5px}
+.callout{background:var(--accent-soft);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:12px 16px;font-size:14px}
+.callout.warn{background:var(--must-soft);border-left-color:var(--must)}
+.decisions{display:grid;gap:10px}
+.decision{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+.decision b{display:block;margin-bottom:2px}
+.decision .rec{font-size:13px;color:var(--muted)}
+.decision .rec strong{color:var(--ok);font-weight:600}
+pre.tree{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.55;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.two{grid-template-columns:1fr} nav.toc{display:none} ol.nn{grid-template-columns:1fr}}
+footer{padding:28px 0 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><span class="dot"></span>Security Standard <span class="pill star" style="margin-left:4px">v1.2.0</span></div>
+  <nav class="toc">
+    <a href="#how">How it fits</a><a href="#baseline">Baseline</a><a href="#catalog">Attack catalog</a>
+    <a href="#cve">CVEs</a><a href="#deps">Dependencies</a><a href="#proving">Proving it</a><a href="#api">API surface</a><a href="#files">Files</a>
+  </nav>
+  <button class="toggle" id="themeToggle" type="button" aria-label="Toggle colour theme">Theme</button>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+  <div class="eyebrow">Review summary · the outside view</div>
+  <h1>Every requirement is checked by running the attack</h1>
+  <p class="lede">The published standards (OWASP Top 10 2025, ASVS 5.0, the API and LLM Top 10s), the attacks that keep landing on software written quickly with AI help, and the CVE and dependency routines that keep it safe after the last review. It applies to everything a small team ships: web apps, game servers, sites, desktop tools, plugins and the development loop itself.</p>
+  <div class="meta">repo: <code>github.com/crosservice/qubicfold-security-standard</code> · written beside an app standard and a <code>secure-app</code> bridge skill, neither published · audits live in each repo's <code>docs/audits/</code></div>
+  <div class="stats">
+    <div class="stat"><div class="n">44</div><div class="l">requirement IDs</div></div>
+    <div class="stat"><div class="n" style="color:var(--must)">41</div><div class="l">MUST: don't ship without</div></div>
+    <div class="stat"><div class="n" style="color:var(--should)">3</div><div class="l">SHOULD: default on</div></div>
+    <div class="stat"><div class="n">21</div><div class="l">attacks in the AI-coding catalog</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">tools: scan, probe, dependency check</div></div>
+    <div class="stat"><div class="n">7</div><div class="l">principles, SP-01 to SP-07</div></div>
+  </div>
+</div>
+
+<section id="how">
+  <h2>How it fits with the other standards</h2>
+  <p class="sub">Mechanisms in one place, attacks and processes in the other, and a bridge that says which applies where. The app standard and the bridge are not published; the README lists what each citation prefix covers.</p>
+  <div class="grid">
+    <div class="card"><h3>App standard owns mechanisms</h3><p>How login, sessions, <code>safeFetch</code>, the proxy headers and RLS are built. This standard cites them as <span class="ids">app IAM-20</span> and adds only what is missing: the probe, the variants generated code gets wrong, the defence in depth.</p></div>
+    <div class="card"><h3>Security standard owns attacks</h3><p>Each catalog item states the attack, what stops it, the public incident that proves it's real, and a Verify that <em>is</em> the attack, run against DEV. Plus CVE triage deadlines and dependency admission and re-validation.</p></div>
+    <div class="card"><h3>The secure-app bridge</h3><p>Which <span class="ids">SEC</span> IDs apply to a web app, a game server, a static site, a desktop tool or a model feature; where the two standards overlap and which wins; the combined build-and-gate lifecycle; one combined audit.</p></div>
+  </div>
+</section>
+
+<section id="baseline">
+  <h2>Baseline: standards and secure-by-default code</h2>
+  <p class="sub">The OWASP mapping, and the habits every project needs before any specific attack. Full text in <a href="skill/references/01-baseline.md">01-baseline.md</a>.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>ID</th><th>Level</th><th>Requirement</th></tr></thead>
+    <tbody>
+      <tr><td class="id">SEC-01</td><td><span class="pill must">MUST</span></td><td>The app names its OWASP target and every security audit maps to it.</td></tr>
+      <tr><td class="id">SEC-02</td><td><span class="pill must">MUST</span></td><td>AI-written code is reviewed as an outside contribution.</td></tr>
+      <tr><td class="id">SEC-03</td><td><span class="pill must">MUST</span></td><td>Every server entry point authorizes the object, not just the user.</td></tr>
+      <tr><td class="id">SEC-04</td><td><span class="pill must">MUST</span></td><td>Writes take an explicit field allowlist.</td></tr>
+      <tr><td class="id">SEC-05</td><td><span class="pill must">MUST</span></td><td>Secrets never reach the client bundle, the repo or a log.</td></tr>
+      <tr><td class="id">SEC-06</td><td><span class="pill must">MUST</span></td><td>Injection sinks take parameters, never concatenated input.</td></tr>
+      <tr><td class="id">SEC-07</td><td><span class="pill must">MUST</span></td><td>Production exposes no development surface.</td></tr>
+      <tr><td class="id">SEC-08</td><td><span class="pill must">MUST</span></td><td>Every inbound webhook verifies its signature over the raw body before acting.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="catalog">
+  <h2>The AI-coding attack catalog</h2>
+  <p class="sub">The attacks that keep landing on apps written quickly with AI help. <code>security_probe.py</code> automates the ones that are safe to run from outside; the rest run by hand against DEV (SEC-39). Full text in <a href="skill/references/02-attack-catalog.md">02-attack-catalog.md</a>.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>ID</th><th>Level</th><th>Requirement</th></tr></thead>
+    <tbody>
+      <tr><td class="id">SEC-09</td><td><span class="pill must">MUST</span></td><td>Middleware is never the authorization: the Next.js header bypass.</td></tr>
+      <tr><td class="id">SEC-10</td><td><span class="pill must">MUST</span></td><td>JWT secrets can't be guessed and algorithms can't be chosen by the token.</td></tr>
+      <tr><td class="id">SEC-11</td><td><span class="pill must">MUST</span></td><td>Credential stuffing is throttled, detected and blunted.</td></tr>
+      <tr><td class="id">SEC-12</td><td><span class="pill must">MUST</span></td><td>Accounts can't be pre-hijacked with someone else's email.</td></tr>
+      <tr><td class="id">SEC-13</td><td><span class="pill must">MUST</span></td><td>Password-reset and every emailed link point at the configured origin: no reset poisoning.</td></tr>
+      <tr><td class="id">SEC-14</td><td><span class="pill must">MUST</span></td><td>No surface tells a stranger whether an account exists.</td></tr>
+      <tr><td class="id">SEC-15</td><td><span class="pill must">MUST</span></td><td>Limited actions are atomic: race conditions can't double-spend.</td></tr>
+      <tr><td class="id">SEC-16</td><td><span class="pill must">MUST</span></td><td>Prices, totals and entitlements are computed on the server.</td></tr>
+      <tr><td class="id">SEC-17</td><td><span class="pill must">MUST</span></td><td>The repo is not the web root: no <code>.git</code>, <code>.env</code> or backup is downloadable.</td></tr>
+      <tr><td class="id">SEC-18</td><td><span class="pill must">MUST</span></td><td>Production doesn't serve source maps.</td></tr>
+      <tr><td class="id">SEC-19</td><td><span class="pill must">MUST</span></td><td>Storage buckets and backend-as-a-service tables are private until a rule says otherwise.</td></tr>
+      <tr><td class="id">SEC-20</td><td><span class="pill must">MUST</span></td><td>No datastore is reachable from the internet, and none runs without auth.</td></tr>
+      <tr><td class="id">SEC-21</td><td><span class="pill must">MUST</span></td><td>SSRF can't reach cloud credentials or the host's internals.</td></tr>
+      <tr><td class="id">SEC-22</td><td><span class="pill must">MUST</span></td><td>User input never chooses a file path: no <code>../</code> traversal.</td></tr>
+      <tr><td class="id">SEC-23</td><td><span class="pill must">MUST</span></td><td>Nothing can be framed by another site: no clickjacking.</td></tr>
+      <tr><td class="id">SEC-24</td><td><span class="pill must">MUST</span></td><td>Redirects go only where the app decides: no open redirect.</td></tr>
+      <tr><td class="id">SEC-25</td><td><span class="pill must">MUST</span></td><td>Third-party script hosts are an inventory, not a convenience: the polyfill.io lesson.</td></tr>
+      <tr><td class="id">SEC-26</td><td><span class="pill must">MUST</span></td><td>Every DNS record points at something you still own: no subdomain takeover.</td></tr>
+      <tr><td class="id">SEC-27</td><td><span class="pill must">MUST</span></td><td>Paid sends can't be pumped: SMS, voice and email cost controls.</td></tr>
+      <tr><td class="id">SEC-28</td><td><span class="pill must">MUST</span></td><td>Model input is data, model output is untrusted, and tools run with the caller's rights: prompt injection.</td></tr>
+      <tr><td class="id">SEC-29</td><td><span class="pill must">MUST</span></td><td>The coding agent is part of the attack surface too.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="cve">
+  <h2>CVE research</h2>
+  <p class="sub">Watched sources, triage by exploitability with deadlines, one sweep across every repo, one note per repo. <a href="skill/references/03-cve-research.md">03-cve-research.md</a>.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>ID</th><th>Level</th><th>Requirement</th></tr></thead>
+    <tbody>
+      <tr><td class="id">SEC-30</td><td><span class="pill must">MUST</span></td><td>Advisories are watched, not waited for.</td></tr>
+      <tr><td class="id">SEC-31</td><td><span class="pill must">MUST</span></td><td>Triage by exploitability within a deadline.</td></tr>
+      <tr><td class="id">SEC-32</td><td><span class="pill must">MUST</span></td><td>One CVE, one fleet pass, one note per repo.</td></tr>
+      <tr><td class="id">SEC-33</td><td><span class="pill should">SHOULD</span></td><td>Every release has an SBOM.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="deps">
+  <h2>Dependency validation and re-validation</h2>
+  <p class="sub">Assistants invent package names, and attackers register them. Admission before install, re-checks on a schedule and on events. <a href="skill/references/04-dependencies.md">04-dependencies.md</a>.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>ID</th><th>Level</th><th>Requirement</th></tr></thead>
+    <tbody>
+      <tr><td class="id">SEC-34</td><td><span class="pill must">MUST</span></td><td>A new dependency passes an admission check before it is installed.</td></tr>
+      <tr><td class="id">SEC-35</td><td><span class="pill must">MUST</span></td><td>Every dependency is re-validated on a schedule and on events.</td></tr>
+      <tr><td class="id">SEC-36</td><td><span class="pill must">MUST</span></td><td>The lockfile can only fetch from the registry you chose.</td></tr>
+      <tr><td class="id">SEC-37</td><td><span class="pill should">SHOULD</span></td><td>Fewer dependencies.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="proving">
+  <h2>Proving it</h2>
+  <p class="sub">The scanner in the gate, the probe against the deployed thing, the attacker's pass by hand, and the <a href="skill/references/06-security-gate.md">security gate</a>. <a href="skill/references/05-proving.md">05-proving.md</a>.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>ID</th><th>Level</th><th>Requirement</th></tr></thead>
+    <tbody>
+      <tr><td class="id">SEC-38</td><td><span class="pill must">MUST</span></td><td>The scanner gates commits, and the probe runs against the deployed app.</td></tr>
+      <tr><td class="id">SEC-39</td><td><span class="pill must">MUST</span></td><td>Before go-live and every quarter, someone runs the catalog as an attacker.</td></tr>
+      <tr><td class="id">SEC-40</td><td><span class="pill should">SHOULD</span></td><td>Researchers know where to report.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="api">
+  <h2>The API surface</h2>
+  <p class="sub">Which endpoints exist and who may call them, what responses give away, what one request may cost, and what the app believes from the APIs it calls. <code>SEC-01</code> maps the OWASP API Security Top 10 onto these and the rest of the catalog; <code>security_probe.py --openapi</code> sweeps the inventory. <a href="skill/references/07-api.md">07-api.md</a>.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>ID</th><th>Level</th><th>Requirement</th></tr></thead>
+    <tbody>
+      <tr><td class="id">SEC-41</td><td><span class="pill must">MUST</span></td><td>Every endpoint is in an inventory with its auth level, and nothing outside the inventory answers.</td></tr>
+      <tr><td class="id">SEC-42</td><td><span class="pill must">MUST</span></td><td>Responses carry an allowlist of fields, never the record.</td></tr>
+      <tr><td class="id">SEC-43</td><td><span class="pill must">MUST</span></td><td>One request can't cost more than a bounded amount.</td></tr>
+      <tr><td class="id">SEC-44</td><td><span class="pill must">MUST</span></td><td>What comes back from an API you call is input, not truth.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="files">
+  <h2>What's in the repo</h2>
+  <p class="sub"><code>skill/</code> is the folder that gets installed. Audits are never stored here.</p>
+<pre class="tree">qubicfold-security-standard/
+├── index.html                 this page
+├── README.md · CHANGELOG.md
+├── docs/review.md             monthly and quarterly review
+├── skill/                     ← installed as ~/.claude/skills/security-standard
+│   ├── SKILL.md               modes: review/audit · code · advisory · new dependency · reference
+│   ├── references/            00-principles … 06-security-gate, 07-api
+│   ├── templates/             security audit, CVE note, security.txt, scanner allowlist
+│   └── scripts/               security_scan.py · security_probe.py · dep_check.py · adopt.py
+└── scripts/                   install.py · check.py · test_*.py</pre>
+</section>
+</main>
+
+<footer><div class="wrap">Security Standard v1.2.0 ·<code>crosservice/qubicfold-security-standard</code> · 44 IDs (41 MUST / 3 SHOULD / 0 MAY)</div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement, key='secstd.theme';
+  try{var saved=localStorage.getItem(key); if(saved==='light'||saved==='dark') root.setAttribute('data-theme',saved);}catch(e){}
+  document.getElementById('themeToggle').addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur){cur=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem(key,next);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

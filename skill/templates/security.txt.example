@@ -1,0 +1,6 @@
+# Serve at /.well-known/security.txt (RFC 9116, SEC-40). Plain text. Renew Expires before it lapses: the probe warns.
+Contact: mailto:security@APP_DOMAIN
+Expires: YYYY-MM-DDT00:00:00Z
+Preferred-Languages: en
+Canonical: https://APP_DOMAIN/.well-known/security.txt
+Policy: https://APP_DOMAIN/legal/security

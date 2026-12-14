@@ -1,0 +1,15 @@
+{
+  "$comment": "Copy to <repo>/.security-scan-allow.json. One entry per accepted finding: rule code from the scanner output, a path glob, and a reason of at least 10 characters (P-11). Entries that stop matching anything fail the scan, so remove them when the code changes.",
+  "entries": [
+    {
+      "rule": "inner-html",
+      "path": "apps/web/src/shell/help/HelpPage.tsx",
+      "reason": "Renders the help manual compiled from repo markdown at build time; no user or model content reaches it."
+    },
+    {
+      "rule": "vendor-script",
+      "path": "apps/web/src/app/layout.tsx",
+      "reason": "Turnstile must load from challenges.cloudflare.com; hosts listed in CSP script-src, frame-src and connect-src (EDGE-04)."
+    }
+  ]
+}
